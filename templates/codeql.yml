@@ -1,0 +1,44 @@
+# Fixer Upper — CodeQL security scanning template
+# Free for public repos. Copy to .github/workflows/codeql.yml and set
+# the language list to the repo's languages:
+#   javascript-typescript, python, go, java-kotlin, ruby, csharp, cpp, swift
+# Docs: https://docs.github.com/en/code-security/code-scanning
+
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "30 6 * * 1" # weekly, Mondays 06:30 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write # required to upload results
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ["javascript-typescript"] # TODO: the repo's language(s)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: github/codeql-action/init@v3
+        with:
+          language: ${{ matrix.language }}
+
+      # Interpreted languages need no build step. For compiled
+      # languages, either keep autobuild or add the repo's build.
+      - uses: github/codeql-action/autobuild@v3
+
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"

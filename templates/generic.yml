@@ -1,0 +1,50 @@
+# Fixer Upper — generic CI placeholder
+# For stacks without a dedicated template. Fill in the three TODO steps
+# with the repo's own install / test / build commands (from its README,
+# Makefile, or build file — never guess).
+# Free on GitHub Actions for public repos; free minutes tier for private.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO: set up the toolchain, e.g. actions/setup-go@v5,
+      # actions/setup-java@v4, dtolnay/rust-toolchain@stable —
+      # with dependency caching enabled where the action supports it.
+
+      - name: Install
+        run: echo "TODO - the repo's install command"
+
+      - name: Lint
+        run: echo "TODO - the repo's lint command"
+
+      - name: Test
+        run: echo "TODO - the repo's test command"
+
+      - name: Build
+        run: echo "TODO - the repo's build command"
+
+  secrets-scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

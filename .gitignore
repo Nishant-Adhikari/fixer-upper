@@ -1,0 +1,5 @@
+# Fixer Upper is plain Markdown + YAML — nothing to build.
+# This .gitignore just keeps local agent/OS noise out of the repo.
+.DS_Store
+*.local
+.env

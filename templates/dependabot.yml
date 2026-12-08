@@ -1,0 +1,29 @@
+# Fixer Upper — Dependabot template (free, built into GitHub)
+# Copy to .github/dependabot.yml and keep only the ecosystems the
+# repo actually uses. Grouped minor/patch updates keep PR volume low.
+
+version: 2
+updates:
+  # JavaScript / TypeScript
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  # Python
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  # GitHub Actions themselves — keeps pinned actions current
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

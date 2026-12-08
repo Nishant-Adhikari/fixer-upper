@@ -1,0 +1,60 @@
+# Fixer Upper — Node.js CI template
+# Free on GitHub Actions for public repos; stays inside the free minutes
+# tier for private repos (dependency caching is on).
+# Copy to .github/workflows/ci.yml and adjust the Node version + scripts.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: jobs can read the repo, nothing more.
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20 # match the repo's engines / .nvmrc
+          cache: npm # change to pnpm / yarn if the lockfile says so
+
+      - name: Install
+        run: npm ci # pnpm install --frozen-lockfile / yarn install --immutable
+
+      - name: Lint
+        run: npm run lint --if-present
+
+      - name: Format check
+        run: npm run format:check --if-present
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build --if-present
+
+  secrets-scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ── Deploy (OPT-IN — not enabled) ─────────────────────────────
+  # Fixer Upper never deploys by default. If the owner asks for a
+  # deploy stage, add it as a separate workflow triggered manually
+  # (workflow_dispatch) behind a GitHub Environment with required
+  # reviewers, reading credentials from repository secrets only.
